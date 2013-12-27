@@ -5,7 +5,7 @@
 Summary:        Firmware for several ALSA-supported sound cards
 Name:           alsa-firmware
 Version:        1.0.27
-Release:        1%{?dist}
+Release:        2%{?dist}
 # See later in the spec for a breakdown of licensing
 License:        GPL+ and BSD and GPLv2+ and GPLv2 and LGPLv2+
 Group:          Applications/Multimedia
@@ -200,6 +200,9 @@ rm -rf $RPM_BUILD_ROOT
 
 
 %changelog
+* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 1.0.27-2
+- Mass rebuild 2013-12-27
+
 * Fri Apr 12 2013 Jaroslav Kysela <perex@perex.cz> - 1.0.27-1
 - Update to 1.0.27
 
