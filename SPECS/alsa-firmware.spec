@@ -4,7 +4,7 @@
 
 Summary:        Firmware for several ALSA-supported sound cards
 Name:           alsa-firmware
-Version:        1.0.27
+Version:        1.0.28
 Release:        2%{?dist}
 # See later in the spec for a breakdown of licensing
 License:        GPL+ and BSD and GPLv2+ and GPLv2 and LGPLv2+
@@ -12,7 +12,8 @@ Group:          Applications/Multimedia
 URL:            http://www.alsa-project.org/
 Source:		ftp://ftp.alsa-project.org/pub/firmware/%{name}-%{version}.tar.bz2
 BuildRoot:      %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
-Requires:       alsa-tools-firmware >= %{version}
+#Requires:       alsa-tools-firmware >= %{version}
+Requires:       alsa-tools-firmware >= 1.0.27
 Requires:       udev
 BuildRequires:  automake
 BuildRequires:  autoconf
@@ -43,7 +44,7 @@ the alsa-tools-firmware package.
 # pndspini.bin -> /etc/sound/pndspini.bin
 #
 # Probably an upstream package bug.
-sed -i s#'multisound/Makefile \\'## configure.in
+sed -i s#'multisound/Makefile \\'## configure.ac
 sed -i s#multisound## Makefile.am
 
 %__aclocal
@@ -192,6 +193,9 @@ rm -rf $RPM_BUILD_ROOT
 /lib/firmware/ctefx.bin
 /lib/firmware/ctspeq.bin
 
+# License: GPL (undefined version)
+/lib/firmware/cs46xx
+
 # Even with --disable-loader, we still get usxxx firmware here; looking at the
 # alsa-tools-firmware package, it seems like these devices probably use an old- 
 # style hotplug loading method
@@ -200,6 +204,14 @@ rm -rf $RPM_BUILD_ROOT
 
 
 %changelog
+* Fri Nov  7 2014 Jaroslav Kysela <perex@perex.cz> - 1.0.28-2
+- Fix the alsa-tools-firmware dependency (not updated)
+- Resolves: rhbz#1112207
+
+* Mon Sep 15 2014 Jaroslav Kysela <perex@perex.cz> - 1.0.28-1
+- Update to 1.0.28
+- Resolves: rhbz#1112207
+
 * Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 1.0.27-2
 - Mass rebuild 2013-12-27
 
